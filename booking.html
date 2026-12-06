@@ -1180,6 +1180,10 @@
             <div class="calendar-section" id="calendarSection">
                 <h2 class="calendar-section-title">Выберите дату и время</h2>
 
+                <p style="color:#8f96a3;font-size:14px;margin:-12px 0 20px;">
+                   Декабрь 2026 — все слоты заняты. Запись открыта с 15 января 2027 года.
+                </p>
+
                 <div class="calendar-wrap" id="calendarContainer">
                     <!-- Календарь генерируется JS -->
                 </div>
@@ -1470,84 +1474,89 @@
         // =============================================================
 
         function generateCalendar() {
-            const container = document.getElementById('calendarContainer');
-            const startMonth = 8;
-            const endMonth = 10;
-            const year = 2026;
+    const container = document.getElementById('calendarContainer');
 
-            let html = '<div class="calendar-months">';
+    // Зима 2026/2027: декабрь 2026, январь 2027, февраль 2027
+    const monthsToShow = [
+        { year: 2026, month: 11 }, // декабрь
+        { year: 2027, month: 0 },  // январь
+        { year: 2027, month: 1 }   // февраль
+    ];
 
-            for (let m = startMonth; m <= endMonth; m++) {
-                const firstDay = new Date(year, m, 1).getDay();
-                const daysInMonth = new Date(year, m + 1, 0).getDate();
-                let firstDayIndex = (firstDay === 0) ? 6 : firstDay - 1;
+    let html = '<div class="calendar-months">';
 
-                html += `<div class="calendar-month">`;
-                html += `<div class="calendar-month-title">${MONTHS[m]} ${year}</div>`;
-                html += `<div class="calendar-weekdays">`;
-                for (let d = 0; d < 7; d++) {
-                    html += `<div class="calendar-weekday">${DAYS_SHORT[d]}</div>`;
-                }
-                html += `</div>`;
-                html += `<div class="calendar-weeks">`;
+    for (const { year, month } of monthsToShow) {
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        let firstDayIndex = (firstDay === 0) ? 6 : firstDay - 1;
 
-                let day = 1;
-                let weekCount = Math.ceil((daysInMonth + firstDayIndex) / 7);
-
-                for (let w = 0; w < weekCount; w++) {
-                    html += `<div class="calendar-week">`;
-                    for (let d = 0; d < 7; d++) {
-                        if (w === 0 && d < firstDayIndex) {
-                            html += `<div class="calendar-cell empty"></div>`;
-                        } else if (day > daysInMonth) {
-                            html += `<div class="calendar-cell empty"></div>`;
-                        } else {
-                            const dateStr =
-                                `${year}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-                            const dateObj = new Date(year, m, day);
-                            const isWeekend = (d === 5 || d === 6);
-                            const isClosed = isDateClosed(dateStr);
-                            const isFromOctober = dateObj >= new Date(2026, 9, 1);
-                            const isAvailable = !isWeekend && !isClosed && isFromOctober;
-
-                            let cellClass = 'calendar-cell';
-                            if (isWeekend) {
-                                cellClass += ' weekend disabled';
-                            } else if (isClosed || !isFromOctober) {
-                                cellClass += ' disabled';
-                            } else if (isAvailable) {
-                                cellClass += ' available';
-                            } else {
-                                cellClass += ' disabled';
-                            }
-
-                            let timeSlotsHtml = '';
-                            if (isAvailable && !isWeekend && !isClosed) {
-                                timeSlotsHtml += `<div class="calendar-time-slots">`;
-                                for (let t of TIME_SLOTS) {
-                                    timeSlotsHtml +=
-                                        `<div class="calendar-time-slot available" data-time="${t}" onclick="selectTime(event, '${t}', '${dateStr}')">${t}</div>`;
-                                }
-                                timeSlotsHtml += `</div>`;
-                            }
-
-                            html +=
-                                `<div class="${cellClass}" data-date="${dateStr}" onclick="selectDate(this, '${dateStr}')">`;
-                            html += `<div class="calendar-day-title${isWeekend ? ' weekend' : ''}">${day}</div>`;
-                            html += timeSlotsHtml;
-                            html += `</div>`;
-                            day++;
-                        }
-                    }
-                    html += `</div>`;
-                }
-                html += `</div>`;
-                html += `</div>`;
-            }
-
-            html += '</div>';
-            container.innerHTML = html;
+        html += `<div class="calendar-month">`;
+        html += `<div class="calendar-month-title">${MONTHS[month]} ${year}</div>`;
+        html += `<div class="calendar-weekdays">`;
+        for (let d = 0; d < 7; d++) {
+            html += `<div class="calendar-weekday">${DAYS_SHORT[d]}</div>`;
         }
+        html += `</div>`;
+        html += `<div class="calendar-weeks">`;
+
+        let day = 1;
+        let weekCount = Math.ceil((daysInMonth + firstDayIndex) / 7);
+
+        for (let w = 0; w < weekCount; w++) {
+            html += `<div class="calendar-week">`;
+            for (let d = 0; d < 7; d++) {
+                if (w === 0 && d < firstDayIndex) {
+                    html += `<div class="calendar-cell empty"></div>`;
+                } else if (day > daysInMonth) {
+                    html += `<div class="calendar-cell empty"></div>`;
+                } else {
+                    const dateStr =
+                        `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const isWeekend = (d === 5 || d === 6);
+                    const isClosed = isDateClosed(dateStr);
+
+                    // Январь 2027 доступен только с 15 числа
+                    const isEarlyJanuary = (year === 2027 && month === 0 && day < 15);
+
+                    const isAvailable = !isWeekend && !isClosed && !isEarlyJanuary;
+
+                    let cellClass = 'calendar-cell';
+                    if (isWeekend) {
+                        cellClass += ' weekend disabled';
+                    } else if (isClosed || isEarlyJanuary) {
+                        cellClass += ' disabled';
+                    } else if (isAvailable) {
+                        cellClass += ' available';
+                    } else {
+                        cellClass += ' disabled';
+                    }
+
+                    let timeSlotsHtml = '';
+                    if (isAvailable) {
+                        timeSlotsHtml += `<div class="calendar-time-slots">`;
+                        for (let t of TIME_SLOTS) {
+                            timeSlotsHtml +=
+                                `<div class="calendar-time-slot available" data-time="${t}" onclick="selectTime(event, '${t}', '${dateStr}')">${t}</div>`;
+                        }
+                        timeSlotsHtml += `</div>`;
+                    }
+
+                    html += `<div class="${cellClass}" data-date="${dateStr}" onclick="selectDate(this, '${dateStr}')">`;
+                    html += `<div class="calendar-day-title${isWeekend ? ' weekend' : ''}">${day}</div>`;
+                    html += timeSlotsHtml;
+                    html += `</div>`;
+                    day++;
+                }
+            }
+            html += `</div>`;
+        }
+        html += `</div>`;
+        html += `</div>`;
+    }
+
+    html += '</div>';
+    container.innerHTML = html;
+}
 
         // =============================================================
         // ВЫБОР ДАТЫ И ВРЕМЕНИ
