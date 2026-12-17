@@ -1,1579 +1,465 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light only">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="shortcut icon" href="favicon.ico">
-    <title>Главная — Росфинмониторинг</title>
-    <style>
-        /* ===== ПРИНУДИТЕЛЬНО СВЕТЛАЯ ТЕМА ===== */
-        :root {
-            color-scheme: light !important;
-        }
-        html {
-            background: #f0f4f7 !important;
-            color: #1a1a2e !important;
-        }
-        body {
-            background: #f0f4f7 !important;
-            color: #1a1a2e !important;
-            font-family: 'Segoe UI', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
-        * {
-            color-scheme: light !important;
-            box-sizing: border-box;
-        }
-
-        .navbar-custom {
-            background-color: #0a1f33;
-            height: 85px;
-            display: flex;
-            align-items: center;
-            padding: 0 30px;
-            color: #fff;
-            border-bottom: 4px solid #c5a059;
-            justify-content: space-between;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            z-index: 1000;
-            box-sizing: border-box;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            cursor: pointer;
-        }
-        .emblem-img {
-            height: 60px;
-            width: auto;
-        }
-        .logo-text h1 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-        }
-        .logo-text p {
-            margin: 0;
-            font-size: 10px;
-            color: #a0b2c6;
-            text-transform: uppercase;
-        }
-        .portal-status {
-            font-size: 12px;
-            font-weight: bold;
-            color: #a0b2c6;
-            white-space: nowrap;
-        }
-
-        .hero-banner {
-            background-color: #0a1f33;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            margin-top: 85px;
-        }
-        .hero-banner img {
-            width: 100%;
-            max-width: 1920px;
-            height: auto;
-            display: block;
-        }
-
-        .main-content-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-
-        .news-box {
-            background: white;
-            border: 1px solid #dce3e8;
-            border-radius: 4px;
-            padding: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            box-sizing: border-box;
-            margin-bottom: 40px;
-        }
-        .section-title {
-            font-size: 20px;
-            color: #005695;
-            font-weight: bold;
-            margin-top: 0;
-            margin-bottom: 20px;
-            border-left: 4px solid #005695;
-            padding-left: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .news-card-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        /* ======================================== */
-        /* БАННЕРЫ — НОВАЯ ВЕРСИЯ (ЧИСТО)          */
-        /* ======================================== */
-
-        /* ---- ПУЛЬСАЦИЯ ---- */
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 4px 20px rgba(197, 160, 89, 0.25); }
-            50% { box-shadow: 0 4px 40px rgba(197, 160, 89, 0.5), 0 0 60px rgba(197, 160, 89, 0.15); }
-        }
-        @keyframes pulse-glow-white {
-            0%, 100% { box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15); }
-            50% { box-shadow: 0 4px 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1); }
-        }
-
-        /* ---- ИНТЕРНЕТ-ПРИЕМНАЯ ---- */
-        .priemnaya-banner-wrapper {
-            width: 100%;
-            margin: 30px 0 40px 0;
-        }
-
-        .priemnaya-banner-link {
-            text-decoration: none;
-            display: block;
-        }
-
-        .priemnaya-banner-card {
-            display: flex;
-            align-items: stretch;
-            background: linear-gradient(135deg, #0a1f33 0%, #1a3a5c 50%, #0a1f33 100%);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(197, 160, 89, 0.2);
-            box-shadow: 0 6px 30px rgba(0,0,0,0.08);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            min-height: 200px;
-            position: relative;
-        }
-
-        .priemnaya-banner-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 80% 50%, rgba(197, 160, 89, 0.06) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .priemnaya-banner-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #c5a059, #f0d080, #c5a059);
-            opacity: 0.6;
-        }
-
-        .priemnaya-banner-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 50px rgba(0,0,0,0.15);
-            border-color: #c5a059;
-        }
-
-        .priemnaya-banner-content {
-            flex: 1.2;
-            padding: 36px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .priemnaya-banner-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: #c5a059;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 2px;
-        }
-
-        .priemnaya-banner-title {
-            font-size: 32px;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0;
-            line-height: 1.15;
-        }
-
-        .priemnaya-banner-desc {
-            font-size: 15px;
-            color: rgba(255,255,255,0.8);
-            margin: 4px 0 8px 0;
-            line-height: 1.5;
-            max-width: 520px;
-        }
-
-        .priemnaya-banner-features {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 2px 0 10px 0;
-        }
-
-        .priemnaya-banner-features span {
-            font-size: 12px;
-            color: rgba(255,255,255,0.7);
-            background: rgba(255,255,255,0.08);
-            padding: 4px 16px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.06);
-            font-weight: 500;
-        }
-
-        .priemnaya-banner-btn {
-            display: inline-block;
-            padding: 12px 36px;
-            background: linear-gradient(135deg, #c5a059, #d4b06a);
-            color: #0a1f33;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            border: none;
-            letter-spacing: 0.5px;
-            align-self: flex-start;
-            margin-top: 2px;
-            cursor: pointer;
-            animation: pulse-glow 2.5s ease-in-out infinite;
-        }
-
-        .priemnaya-banner-card:hover .priemnaya-banner-btn {
-            transform: translateX(4px) scale(1.02);
-            background: linear-gradient(135deg, #d4b06a, #e8c880);
-        }
-
-        .priemnaya-banner-image {
-            flex: 0.8;
-            min-height: 200px;
-            overflow: hidden;
-            background: #0f2840;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .priemnaya-banner-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(10,31,51,0.3) 0%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .priemnaya-banner-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .priemnaya-banner-card:hover .priemnaya-banner-image img {
-            transform: scale(1.05);
-        }
-
-        /* ---- БАНК РОССИИ ---- */
-        .cbr-banner-wrapper {
-            width: 100%;
-            margin: 30px 0 40px 0;
-        }
-
-        .cbr-banner-link {
-            text-decoration: none;
-            display: block;
-        }
-
-        .cbr-banner-card {
-            display: flex;
-            align-items: stretch;
-            background: linear-gradient(135deg, #003366 0%, #1a5276 50%, #003366 100%);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.15);
-            box-shadow: 0 6px 30px rgba(0,0,0,0.08);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            min-height: 200px;
-            position: relative;
-        }
-
-        .cbr-banner-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .cbr-banner-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #ffffff, #66aacc, #ffffff);
-            opacity: 0.4;
-        }
-
-        .cbr-banner-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 50px rgba(0,0,0,0.15);
-            border-color: rgba(255,255,255,0.3);
-        }
-
-        .cbr-banner-content {
-            flex: 1.2;
-            padding: 36px 40px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 6px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .cbr-banner-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: rgba(255,255,255,0.6);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 2px;
-        }
-
-        .cbr-banner-title {
-            font-size: 32px;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0;
-            line-height: 1.15;
-        }
-
-        .cbr-banner-desc {
-            font-size: 15px;
-            color: rgba(255,255,255,0.8);
-            margin: 4px 0 8px 0;
-            line-height: 1.5;
-            max-width: 480px;
-        }
-
-        .cbr-banner-features {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 2px 0 10px 0;
-        }
-
-        .cbr-banner-features span {
-            font-size: 12px;
-            color: rgba(255,255,255,0.7);
-            background: rgba(255,255,255,0.08);
-            padding: 4px 16px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.06);
-            font-weight: 500;
-        }
-
-        .cbr-banner-btn {
-            display: inline-block;
-            padding: 12px 36px;
-            background: linear-gradient(135deg, #ffffff, #e8eef4);
-            color: #003366;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            border: none;
-            letter-spacing: 0.5px;
-            align-self: flex-start;
-            margin-top: 2px;
-            cursor: pointer;
-            animation: pulse-glow-white 2.5s ease-in-out infinite;
-        }
-
-        .cbr-banner-card:hover .cbr-banner-btn {
-            transform: translateX(4px) scale(1.02);
-            background: linear-gradient(135deg, #ffffff, #d4e4f0);
-        }
-
-        .cbr-banner-image {
-            flex: 0.8;
-            min-height: 200px;
-            overflow: hidden;
-            background: #0f2840;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .cbr-banner-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(0,51,102,0.2) 0%, transparent 100%);
-            pointer-events: none;
-        }
-
-        .cbr-banner-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .cbr-banner-card:hover .cbr-banner-image img {
-            transform: scale(1.05);
-        }
-
-        /* ======================================== */
-        /* FAQ (АККОРДЕОН)                          */
-        /* ======================================== */
-        .faq-section {
-            width: 100%;
-            margin-bottom: 50px;
-        }
-
-        .faq-container {
-            background: white;
-            border: 1px solid #dce3e8;
-            border-radius: 12px;
-            padding: 35px 40px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
-        }
-
-        .faq-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .faq-header h2 {
-            font-size: 24px;
-            color: #0a1f33;
-            margin: 0 0 8px 0;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .faq-header p {
-            font-size: 15px;
-            color: #64748b;
-            margin: 0;
-        }
-
-        .faq-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-bottom: 30px;
-            align-items: start;
-        }
-
-        .faq-item {
-            background: #f8fafc;
-            border: 1px solid #edf2f7;
-            border-radius: 10px;
-            transition: all 0.25s ease;
-            overflow: hidden;
-        }
-
-        .faq-item:hover {
-            border-color: #c5a059;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-        }
-
-        .faq-item.open {
-            background: #ffffff;
-            border-color: #005695;
-            box-shadow: 0 6px 20px rgba(0,86,149,0.08);
-        }
-
-        .faq-question {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 18px 22px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            width: 100%;
-            text-align: left;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 600;
-            color: #0a1f33;
-            line-height: 1.4;
-        }
-
-        .faq-question:hover {
-            color: #005695;
-        }
-
-        .faq-item.open .faq-question {
-            color: #005695;
-        }
-
-        .faq-q-icon {
-            font-size: 20px;
-            flex-shrink: 0;
-            line-height: 1.2;
-        }
-
-        .faq-q-text {
-            flex: 1;
-        }
-
-        .faq-arrow {
-            flex-shrink: 0;
-            font-size: 12px;
-            color: #8b9aab;
-            transition: transform 0.3s ease;
-            margin-top: 4px;
-        }
-
-        .faq-item.open .faq-arrow {
-            transform: rotate(180deg);
-            color: #005695;
-        }
-
-        .faq-answer {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
-        }
-
-        .faq-answer-inner {
-            padding: 0 22px 20px 54px;
-            font-size: 14px;
-            color: #5a6b7a;
-            line-height: 1.6;
-        }
-
-        .faq-footer {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid #edf2f7;
-        }
-
-        .faq-btn-all {
-            display: inline-block;
-            padding: 12px 36px;
-            background: #0a1f33;
-            color: #ffffff;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .faq-btn-all:hover {
-            background: #005695;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,86,149,0.25);
-        }
-
-        /* ======================================== */
-        /* КАРТОЧКИ-СЕРВИСЫ                         */
-        /* ======================================== */
-        .cards-grid-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            margin-bottom: 50px;
-        }
-        .service-card {
-            background: white;
-            border: 1px solid #dce3e8;
-            border-radius: 4px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.01);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .service-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
-        }
-        .service-card img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-        .card-title {
-            padding: 18px 15px;
-            text-align: center;
-            font-weight: bold;
-            font-size: 13px;
-            color: #005695;
-            letter-spacing: 0.5px;
-            background: #fdfdfd;
-            border-top: 1px solid #f0f4f7;
-        }
-
-        /* ======================================== */
-        /* ПРЕДУПРЕЖДЕНИЕ                           */
-        /* ======================================== */
-        .warning-banner-wrapper {
-            margin: 40px 0;
-            text-align: center;
-        }
-        .warning-banner-wrapper img {
-            width: 100%;
-            max-width: 600px;
-            height: auto;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-
-        /* ======================================== */
-        /* МЕЖДУНАРОДНОЕ СОТРУДНИЧЕСТВО             */
-        /* ======================================== */
-        .cooperation-box {
-            background: white;
-            border: 1px solid #dce3e8;
-            border-radius: 4px;
-            padding: 30px;
-            text-align: center;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            box-sizing: border-box;
-        }
-        .logos-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 60px;
-            margin: 25px 0;
-            flex-wrap: wrap;
-        }
-        .coop-logo {
-            height: 120px;
-            width: auto;
-            object-fit: contain;
-        }
-        .coop-text {
-            font-size: 13px;
-            line-height: 1.6;
-            color: #666;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* ======================================== */
-        /* ПРОВЕРКА СОТРУДНИКА (НОВЫЙ БЛОК)         */
-        /* ======================================== */
-        .verify-employee-wrapper {
-            width: 100%;
-            margin: 0 0 40px 0;
-        }
-
-        .verify-employee-card {
-            position: relative;
-            display: flex;
-            align-items: stretch;
-            background: linear-gradient(135deg, #0a1f33 0%, #14395c 55%, #0a1f33 100%);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(197, 160, 89, 0.25);
-            box-shadow: 0 6px 30px rgba(0,0,0,0.1);
-            transition: box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-
-        .verify-employee-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #c5a059, #f0d080, #c5a059);
-            opacity: 0.7;
-        }
-
-        .verify-employee-card:hover {
-            border-color: #c5a059;
-            box-shadow: 0 16px 50px rgba(0,0,0,0.16);
-        }
-
-        .verify-employee-icon {
-            flex: 0 0 180px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(circle at 50% 50%, rgba(197,160,89,0.18) 0%, transparent 70%),
-                linear-gradient(135deg, rgba(255,255,255,0.04), transparent);
-            border-right: 1px solid rgba(197,160,89,0.18);
-            position: relative;
-        }
-
-        .verify-shield {
-            font-size: 64px;
-            line-height: 1;
-            filter: drop-shadow(0 0 18px rgba(197,160,89,0.45));
-            animation: pulse-glow 3s ease-in-out infinite;
-            width: 96px;
-            height: 96px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(197,160,89,0.12);
-            border: 1px solid rgba(197,160,89,0.35);
-        }
-
-        .verify-employee-body {
-            flex: 1;
-            padding: 32px 38px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 14px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .verify-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: #c5a059;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .verify-title {
-            font-size: 28px;
-            font-weight: 800;
-            color: #ffffff;
-            margin: 0;
-            line-height: 1.15;
-        }
-
-        .verify-desc {
-            font-size: 14px;
-            color: rgba(255,255,255,0.78);
-            margin: 0;
-            line-height: 1.5;
-            max-width: 640px;
-        }
-
-        .verify-form {
-            display: flex;
-            gap: 12px;
-            margin-top: 4px;
-            flex-wrap: wrap;
-            align-items: stretch;
-        }
-
-        .verify-input {
-            flex: 1 1 260px;
-            min-width: 200px;
-            padding: 14px 16px;
-            border: 1px solid rgba(255,255,255,0.2);
-            background: rgba(255,255,255,0.06);
-            color: #ffffff;
-            border-radius: 10px;
-            font-size: 15px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            outline: none;
-            transition: all 0.25s ease;
-            font-family: inherit;
-        }
-        .verify-input::placeholder {
-            color: rgba(255,255,255,0.35);
-            text-transform: none;
-            letter-spacing: 0;
-            font-size: 14px;
-        }
-        .verify-input:focus {
-            border-color: #c5a059;
-            background: rgba(255,255,255,0.1);
-            box-shadow: 0 0 0 3px rgba(197,160,89,0.18);
-        }
-
-        .verify-btn {
-            flex: 0 0 auto;
-            padding: 14px 40px;
-            background: linear-gradient(135deg, #c5a059, #d4b06a);
-            color: #0a1f33;
-            border: none;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            white-space: nowrap;
-            animation: pulse-glow 2.5s ease-in-out infinite;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .verify-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, #d4b06a, #e8c880);
-        }
-        .verify-btn:disabled {
-            cursor: progress;
-            opacity: 0.85;
-            animation: none;
-        }
-
-        .verify-status {
-            font-size: 13px;
-            min-height: 18px;
-            color: #ffd9a0;
-            font-weight: 600;
-        }
-
-        .verify-hint {
-            font-size: 12px;
-            color: rgba(255,255,255,0.45);
-            margin: 0;
-        }
-
-        /* ======================================== */
-        /* КОНТАКТЫ И КАРТА                        */
-        /* ======================================== */
-        .contacts-map-box {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 30px;
-            background: white;
-            border: 1px solid #dce3e8;
-            border-radius: 4px;
-            padding: 30px;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            box-sizing: border-box;
-        }
-        .contacts-info {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #444;
-        }
-        .contacts-info h3 {
-            margin: 0 0 15px 0;
-            color: #0a1f33;
-            font-size: 18px;
-        }
-        .contacts-info p {
-            margin: 0 0 10px 0;
-        }
-        .map-wrapper {
-            width: 100%;
-            height: 300px;
-            background: #edf1f4;
-            border-radius: 4px;
-            border: 1px solid #ced4da;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .map-placeholder {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            background:
-                radial-gradient(circle at 50% 40%, rgba(0,86,149,0.06) 0%, transparent 70%),
-                repeating-linear-gradient(0deg, #edf1f4, #edf1f4 24px, #e6ebf0 24px, #e6ebf0 25px),
-                repeating-linear-gradient(90deg, #edf1f4, #edf1f4 24px, #e6ebf0 24px, #e6ebf0 25px);
-            cursor: pointer;
-            border: none;
-            font-family: inherit;
-            width: 100%;
-            height: 100%;
-            transition: background 0.2s;
-        }
-        .map-placeholder:hover {
-            background:
-                radial-gradient(circle at 50% 40%, rgba(0,86,149,0.1) 0%, transparent 70%),
-                repeating-linear-gradient(0deg, #edf1f4, #edf1f4 24px, #e6ebf0 24px, #e6ebf0 25px),
-                repeating-linear-gradient(90deg, #edf1f4, #edf1f4 24px, #e6ebf0 24px, #e6ebf0 25px);
-        }
-        .map-placeholder-pin {
-            font-size: 40px;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
-        }
-        .map-placeholder-text {
-            font-size: 14px;
-            font-weight: 600;
-            color: #0a1f33;
-        }
-        .map-placeholder-sub {
-            font-size: 12px;
-            color: #8b9aab;
-        }
-
-        /* ======================================== */
-        /* ПОДВАЛ                                   */
-        /* ======================================== */
-        .footer-profile {
-            background-color: #0a1f33;
-            color: #fff;
-            padding: 30px 0;
-            font-size: 12px;
-            border-top: 4px solid #c5a059;
-        }
-        .footer-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-sizing: border-box;
-            gap: 20px;
-        }
-        .footer-logo-block {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .footer-emblem {
-            height: 50px;
-            width: auto;
-        }
-        .footer-text-block {
-            max-width: 600px;
-            text-align: right;
-        }
-        .footer-copyright {
-            color: #8fa2b5;
-            font-size: 11px;
-            font-weight: bold;
-            text-align: right;
-        }
-
-        /* ======================================== */
-        /* НОВОСТИ                                  */
-        /* ======================================== */
-        #dynamic-news-wrapper .news-item {
-            display: flex;
-            gap: 18px;
-            margin-bottom: 22px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #edf2f7;
-            transition: all 0.2s;
-            background: #ffffff;
-            padding: 14px 16px;
-            border-radius: 10px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
-        }
-
-        #dynamic-news-wrapper .news-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        #dynamic-news-wrapper .news-item:hover {
-            background: #f8fafc;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-            transform: translateY(-2px);
-        }
-
-        #dynamic-news-wrapper .news-item img {
-            width: 130px;
-            height: 95px;
-            object-fit: cover;
-            border-radius: 8px;
-            flex-shrink: 0;
-            transition: transform 0.25s ease;
-            border: 1px solid #eef2f6;
-        }
-
-        #dynamic-news-wrapper .news-item:hover img {
-            transform: scale(1.02);
-        }
-
-        #dynamic-news-wrapper .news-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-        }
-
-        .news-date {
-            font-size: 11px;
-            color: #8b9aab;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        #dynamic-news-wrapper .news-info h4 {
-            margin: 0 0 4px 0;
-            font-size: 16px;
-            color: #0a1f33;
-            font-weight: 600;
-            line-height: 1.3;
-            transition: color 0.2s;
-        }
-
-        #dynamic-news-wrapper .news-item:hover .news-info h4 {
-            color: #005695;
-        }
-
-        #dynamic-news-wrapper .news-info p {
-            margin: 0 0 8px 0;
-            font-size: 13px;
-            color: #5a6b7a;
-            line-height: 1.5;
-        }
-
-        #dynamic-news-wrapper .news-link {
-            font-size: 13px;
-            color: #005695;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.2s, border-color 0.2s;
-            border-bottom: 1px solid transparent;
-            align-self: flex-start;
-        }
-
-        #dynamic-news-wrapper .news-link:hover {
-            color: #c5a059;
-            border-bottom-color: #c5a059;
-        }
-
-        /* ======================================== */
-        /* АДАПТАЦИЯ — ПОЛНАЯ ПЕРЕДЕЛКА            */
-        /* ======================================== */
-        @media screen and (max-width: 992px) {
-            .priemnaya-banner-content {
-                padding: 28px 30px !important;
-            }
-            .priemnaya-banner-title {
-                font-size: 28px !important;
-            }
-            .cbr-banner-content {
-                padding: 28px 30px !important;
-            }
-            .cbr-banner-title {
-                font-size: 28px !important;
-            }
-            .verify-employee-icon {
-                flex: 0 0 140px;
-            }
-            .verify-shield {
-                font-size: 48px;
-                width: 76px;
-                height: 76px;
-            }
-            .verify-employee-body {
-                padding: 28px 28px;
-            }
-            .verify-title {
-                font-size: 24px;
-            }
-        }
-
-        @media screen and (max-width: 768px) {
-            .navbar-custom {
-                padding: 0 15px;
-                height: 70px;
-            }
-            .emblem-img {
-                height: 40px;
-            }
-            .logo-text h1 {
-                font-size: 13px;
-                line-height: 1.2;
-            }
-            .logo-text p {
-                font-size: 7.5px;
-                line-height: 1.2;
-            }
-            .portal-status {
-                display: none;
-            }
-            .hero-banner {
-                margin-top: 70px;
-            }
-            .main-content-container {
-                margin: 20px auto;
-                padding: 0 15px;
-            }
-            .news-box {
-                margin-bottom: 25px;
-            }
-
-            /* === ПРИЕМНАЯ (ТЕЛЕФОН) === */
-            .priemnaya-banner-card {
-                flex-direction: column !important;
-                min-height: auto !important;
-                border-radius: 14px !important;
-            }
-            .priemnaya-banner-content {
-                padding: 24px 20px 28px 20px !important;
-                width: 100% !important;
-                flex: 1 !important;
-                gap: 4px !important;
-            }
-            .priemnaya-banner-title {
-                font-size: 22px !important;
-                line-height: 1.2 !important;
-            }
-            .priemnaya-banner-desc {
-                font-size: 14px !important;
-                max-width: 100% !important;
-            }
-            .priemnaya-banner-image {
-                width: 100% !important;
-                min-height: 150px !important;
-                max-height: 200px !important;
-                order: -1 !important;
-            }
-            .priemnaya-banner-image img {
-                object-fit: cover !important;
-                width: 100% !important;
-                height: 100% !important;
-            }
-            .priemnaya-banner-image::after {
-                background: linear-gradient(0deg, rgba(10,31,51,0.4) 0%, transparent 100%) !important;
-            }
-            .priemnaya-banner-btn {
-                padding: 10px 24px !important;
-                font-size: 13px !important;
-                width: 100% !important;
-                text-align: center !important;
-                align-self: stretch !important;
-            }
-            .priemnaya-banner-card:hover .priemnaya-banner-btn {
-                transform: none !important;
-            }
-            .priemnaya-banner-features {
-                gap: 8px !important;
-                margin: 0 0 6px 0 !important;
-            }
-            .priemnaya-banner-features span {
-                font-size: 11px !important;
-                padding: 3px 12px !important;
-            }
-            .priemnaya-banner-label {
-                font-size: 10px !important;
-                letter-spacing: 1.5px !important;
-            }
-
-            /* === БАНК РОССИИ (ТЕЛЕФОН) === */
-            .cbr-banner-card {
-                flex-direction: column !important;
-                min-height: auto !important;
-                border-radius: 14px !important;
-            }
-            .cbr-banner-content {
-                padding: 24px 20px 28px 20px !important;
-                width: 100% !important;
-                flex: 1 !important;
-                gap: 4px !important;
-            }
-            .cbr-banner-title {
-                font-size: 22px !important;
-                line-height: 1.2 !important;
-            }
-            .cbr-banner-desc {
-                font-size: 14px !important;
-                max-width: 100% !important;
-            }
-            .cbr-banner-image {
-                width: 100% !important;
-                min-height: 150px !important;
-                max-height: 200px !important;
-                order: -1 !important;
-            }
-            .cbr-banner-image img {
-                object-fit: cover !important;
-                width: 100% !important;
-                height: 100% !important;
-            }
-            .cbr-banner-image::after {
-                background: linear-gradient(0deg, rgba(0,51,102,0.4) 0%, transparent 100%) !important;
-            }
-            .cbr-banner-btn {
-                padding: 10px 24px !important;
-                font-size: 13px !important;
-                width: 100% !important;
-                text-align: center !important;
-                align-self: stretch !important;
-            }
-            .cbr-banner-card:hover .cbr-banner-btn {
-                transform: none !important;
-            }
-            .cbr-banner-features {
-                gap: 8px !important;
-                margin: 0 0 6px 0 !important;
-            }
-            .cbr-banner-features span {
-                font-size: 11px !important;
-                padding: 3px 12px !important;
-            }
-            .cbr-banner-label {
-                font-size: 10px !important;
-                letter-spacing: 1.5px !important;
-            }
-
-            /* === ПРОВЕРКА СОТРУДНИКА (ТЕЛЕФОН) === */
-            .verify-employee-card {
-                flex-direction: column !important;
-                border-radius: 14px !important;
-            }
-            .verify-employee-icon {
-                flex: 0 0 auto !important;
-                width: 100% !important;
-                padding: 22px 0 8px 0 !important;
-                border-right: none !important;
-                border-bottom: 1px solid rgba(197,160,89,0.15) !important;
-            }
-            .verify-shield {
-                font-size: 44px !important;
-                width: 72px !important;
-                height: 72px !important;
-            }
-            .verify-employee-body {
-                padding: 20px 20px 24px 20px !important;
-                gap: 10px !important;
-            }
-            .verify-title {
-                font-size: 21px !important;
-            }
-            .verify-desc {
-                font-size: 13px !important;
-            }
-            .verify-form {
-                flex-direction: column !important;
-            }
-            .verify-input {
-                flex: 1 1 auto !important;
-                width: 100% !important;
-            }
-            .verify-btn {
-                width: 100% !important;
-                padding: 13px 20px !important;
-            }
-
-            /* === FAQ === */
-            .faq-container {
-                padding: 25px 20px;
-            }
-            .faq-grid {
-                grid-template-columns: 1fr;
-            }
-            .faq-header h2 {
-                font-size: 20px;
-            }
-            .faq-question {
-                padding: 16px 18px;
-                font-size: 14px;
-            }
-            .faq-answer-inner {
-                padding: 0 18px 18px 50px;
-            }
-
-            /* === ОСТАЛЬНОЕ === */
-            .cards-grid-container {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-            .coop-logo {
-                height: 80px;
-            }
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-                gap: 25px;
-            }
-            .footer-logo-block {
-                flex-direction: column;
-                text-align: center;
-            }
-            .footer-logo-block div {
-                text-align: center !important;
-            }
-            .footer-text-block {
-                text-align: center;
-                max-width: 100%;
-            }
-            .footer-copyright {
-                text-align: center;
-            }
-            .contacts-map-box {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media screen and (max-width: 480px) {
-            .priemnaya-banner-content {
-                padding: 18px 16px 22px 16px !important;
-            }
-            .priemnaya-banner-title {
-                font-size: 19px !important;
-            }
-            .priemnaya-banner-desc {
-                font-size: 13px !important;
-                line-height: 1.4 !important;
-            }
-            .priemnaya-banner-image {
-                min-height: 120px !important;
-                max-height: 150px !important;
-            }
-            .priemnaya-banner-features span {
-                font-size: 10px !important;
-                padding: 2px 10px !important;
-            }
-            .priemnaya-banner-btn {
-                padding: 9px 16px !important;
-                font-size: 12px !important;
-            }
-
-            .cbr-banner-content {
-                padding: 18px 16px 22px 16px !important;
-            }
-            .cbr-banner-title {
-                font-size: 19px !important;
-            }
-            .cbr-banner-desc {
-                font-size: 13px !important;
-                line-height: 1.4 !important;
-            }
-            .cbr-banner-image {
-                min-height: 120px !important;
-                max-height: 150px !important;
-            }
-            .cbr-banner-features span {
-                font-size: 10px !important;
-                padding: 2px 10px !important;
-            }
-            .cbr-banner-btn {
-                padding: 9px 16px !important;
-                font-size: 12px !important;
-            }
-
-            .verify-employee-body {
-                padding: 16px 16px 20px 16px !important;
-            }
-            .verify-title {
-                font-size: 19px !important;
-            }
-            .verify-label {
-                font-size: 10px !important;
-                letter-spacing: 1.5px !important;
-            }
-
-            #dynamic-news-wrapper .news-item {
-                flex-direction: column;
-                gap: 10px;
-                padding: 12px;
-            }
-            #dynamic-news-wrapper .news-item img {
-                width: 100%;
-                height: 150px;
-            }
-            #dynamic-news-wrapper .news-info h4 {
-                font-size: 15px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#0a1f33">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="shortcut icon" href="favicon.ico">
+<title>Главная — Росфинмониторинг</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ===== 1. ПЕРЕМЕННЫЕ ===== */
+:root{
+  color-scheme:light;
+  --c-navy:#0a1f33; --c-navy-2:#0d2a45; --c-navy-3:#14395c; --c-navy-4:#1a3a5c;
+  --c-gold:#c5a059; --c-gold-2:#d4b06a; --c-gold-3:#f0d080;
+  --c-blue:#005695; --c-blue-deep:#003366; --c-blue-mid:#1a5276;
+  --c-bg:#e8eef3; --c-surface:#fff; --c-surface-2:#f6f9fb;
+  --c-border:#d3dde5; --c-border-2:#e6edf2;
+  --c-text:#14202e; --c-muted:#4f6174; --c-soft:#5f7185;
+  --c-light:#a0b2c6; --c-err:#ffb4b4; --c-warn:#ffd9a0;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --sh-card:0 4px 20px rgba(10,31,51,.06);
+  --sh-lift:0 12px 36px rgba(10,31,51,.14);
+  --sh-glow:inset 0 0 0 1px rgba(197,160,89,.45),inset 0 0 36px rgba(197,160,89,.07);
+  --font:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --header-h:85px;
+}
+
+/* ===== 2. БАЗА И ФОН ===== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);background:var(--c-bg)}
+body{
+  margin:0;font-family:var(--font);color:var(--c-text);line-height:1.6;overflow-x:hidden;
+  background:
+    radial-gradient(900px 600px at 6% -4%,rgba(197,160,89,.20),transparent 60%),
+    radial-gradient(1000px 700px at 100% 8%,rgba(0,86,149,.16),transparent 60%),
+    radial-gradient(900px 600px at 50% 108%,rgba(0,86,149,.12),transparent 60%),
+    linear-gradient(rgba(10,31,51,.035) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,rgba(10,31,51,.035) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(180deg,#eff4f8 0%,#e8eef3 50%,#dde6ee 100%);
+  background-attachment:fixed;
+}
+@media (hover:none){body{background-attachment:scroll}}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:.4px}
+img{max-width:100%}
+a{color:var(--c-blue)}
+:focus-visible{outline:3px solid var(--c-gold);outline-offset:3px;box-shadow:0 0 0 2px var(--c-navy);border-radius:var(--r-sm)}
+.skip-link{position:fixed;left:var(--s2);top:-80px;z-index:2000;background:var(--c-gold);color:var(--c-navy);padding:var(--s1) var(--s2);border-radius:var(--r-sm);font-weight:700;transition:top .2s}
+.skip-link:focus{top:var(--s1)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ===== 3. ШАПКА, ПРОГРЕСС, КНОПКА «НАВЕРХ» ===== */
+.navbar-custom{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#fff;
+  background:radial-gradient(600px 120px at 15% 0,rgba(197,160,89,.14),transparent 70%),linear-gradient(180deg,#0f2a45 0%,var(--c-navy) 100%);
+  border-bottom:4px solid var(--c-gold);
+  box-shadow:0 6px 24px rgba(10,31,51,.35),inset 0 1px 0 rgba(255,255,255,.08),inset 0 -12px 24px rgba(197,160,89,.06);
+  transition:box-shadow .3s var(--ease);
+}
+.navbar-custom.is-scrolled{box-shadow:0 10px 32px rgba(10,31,51,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.logo-area{display:flex;align-items:center;gap:var(--s2);color:inherit;text-decoration:none}
+.emblem-img{height:60px;width:auto}
+.logo-text h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.6px}
+.logo-text p{margin:0;font-size:10px;color:var(--c-light);text-transform:uppercase;letter-spacing:1.2px}
+.portal-status{font-size:12px;font-weight:700;color:var(--c-light);white-space:nowrap;letter-spacing:.6px}
+.scroll-progress{position:fixed;top:var(--header-h);left:0;right:0;height:3px;z-index:999;background:rgba(10,31,51,.08);pointer-events:none}
+.scroll-progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--c-gold),var(--c-gold-3));box-shadow:0 0 10px rgba(240,208,128,.7)}
+.to-top{
+  position:fixed;right:var(--s3);bottom:var(--s3);z-index:900;width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--c-gold);background:linear-gradient(135deg,var(--c-navy-3),var(--c-navy));color:var(--c-gold-3);
+  font-size:20px;cursor:pointer;box-shadow:var(--sh-lift);opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s,box-shadow .3s;
+}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.to-top:hover{box-shadow:var(--sh-lift),0 0 20px rgba(197,160,89,.5)}
+
+/* ===== 4. HERO И КОНТЕЙНЕР ===== */
+.hero-banner{margin-top:var(--header-h);background:var(--c-navy);display:flex;justify-content:center;overflow:hidden}
+.hero-banner img{width:100%;max-width:1920px;height:auto;display:block}
+.main-content-container{max-width:1200px;margin:var(--s5) auto;padding:0 20px}
+
+/* ===== 5. ОБЩИЕ СЕКЦИИ И ЗАГОЛОВКИ ===== */
+.news-box,.cooperation-box,.contacts-map-box,.faq-container{
+  background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg);
+  padding:var(--s4);box-shadow:var(--sh-card);margin-bottom:var(--s5);
+}
+.section-title{
+  font-size:20px;color:var(--c-blue);font-weight:700;margin:0 0 var(--s3);padding-left:12px;
+  border-left:4px solid var(--c-gold);text-transform:uppercase;letter-spacing:.5px;
+}
+.section-title--center{border:0;padding:0;text-align:center}
+.news-card-wrapper{display:flex;flex-direction:column;gap:var(--s2)}
+
+/* ===== 6. НОВОСТИ ===== */
+.news-item{
+  display:flex;gap:18px;padding:14px var(--s2);background:var(--c-surface);border:1px solid var(--c-border-2);
+  border-radius:var(--r-md);transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+}
+.news-item img{width:130px;height:95px;object-fit:cover;border-radius:var(--r-sm);flex-shrink:0;border:1px solid var(--c-border-2);transition:transform .3s var(--ease)}
+.news-info{flex:1;display:flex;flex-direction:column}
+.news-date{font-size:11px;color:var(--c-soft);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-bottom:4px}
+.news-info h4{margin:0 0 4px;font-size:16px;color:var(--c-navy);font-weight:600;transition:color .2s}
+.news-info p{margin:0 0 var(--s1);font-size:13px;color:var(--c-muted)}
+.news-link,.faq-btn-all{text-decoration:none}
+.news-link{font-size:13px;font-weight:600;align-self:flex-start;background:linear-gradient(var(--c-gold),var(--c-gold)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .3s var(--ease)}
+.news-link:hover{background-size:100% 2px}
+
+/* ===== 7. БАННЕРЫ ===== */
+@keyframes pulse-glow{0%,100%{box-shadow:0 4px 20px var(--glow-a)}50%{box-shadow:0 4px 36px var(--glow-b)}}
+.banner-wrapper{margin:var(--s4) 0 var(--s5)}
+.banner-link{display:block;text-decoration:none}
+.banner-card{
+  --glow-a:rgba(197,160,89,.25);--glow-b:rgba(197,160,89,.5);
+  position:relative;display:flex;align-items:stretch;min-height:200px;overflow:hidden;border-radius:var(--r-lg);
+  background:linear-gradient(135deg,var(--c-navy) 0%,var(--c-navy-4) 50%,var(--c-navy) 100%);
+  border:1px solid rgba(197,160,89,.25);box-shadow:var(--sh-card);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;
+}
+.banner-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 50%,rgba(197,160,89,.1),transparent 70%);pointer-events:none}
+.banner-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c-gold),var(--c-gold-3),var(--c-gold));opacity:.7}
+.banner-card--blue{
+  --glow-a:rgba(255,255,255,.15);--glow-b:rgba(255,255,255,.3);
+  background:linear-gradient(135deg,var(--c-blue-deep) 0%,var(--c-blue-mid) 50%,var(--c-blue-deep) 100%);border-color:rgba(255,255,255,.18);
+}
+.banner-card--blue::before{background:radial-gradient(circle at 20% 50%,rgba(255,255,255,.07),transparent 70%)}
+.banner-card--blue::after{background:linear-gradient(90deg,#fff,#66aacc,#fff);opacity:.45}
+.banner-content{flex:1.2;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:6px;position:relative;z-index:2}
+.banner-label{font-size:11px;font-weight:700;color:var(--c-gold);text-transform:uppercase;letter-spacing:2px}
+.banner-card--blue .banner-label{color:rgba(255,255,255,.7)}
+.banner-title{font-size:32px;font-weight:800;color:#fff;margin:0;line-height:1.15}
+.banner-desc{font-size:15px;color:rgba(255,255,255,.85);margin:4px 0 var(--s1);max-width:520px}
+.banner-features{display:flex;gap:12px;flex-wrap:wrap;margin:2px 0 10px}
+.banner-features span{font-size:12px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08);padding:4px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.1);font-weight:500}
+.banner-btn{
+  align-self:flex-start;display:inline-block;padding:12px 36px;border-radius:10px;font-weight:700;font-size:14px;letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--c-gold),var(--c-gold-2));color:var(--c-navy);
+  transition:transform .3s var(--ease),background .3s;animation:pulse-glow 2.8s ease-in-out infinite;
+}
+.banner-card--blue .banner-btn{background:linear-gradient(135deg,#fff,#e8eef4);color:var(--c-blue-deep)}
+.banner-image{flex:.8;min-height:200px;overflow:hidden;background:#0f2840;position:relative}
+.banner-image::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,31,51,.35),transparent);pointer-events:none}
+.banner-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+
+/* ===== 8. FAQ ===== */
+.faq-section{margin-bottom:var(--s6)}
+.faq-header{text-align:center;margin-bottom:var(--s4)}
+.faq-header h2{font-size:24px;color:var(--c-navy);margin:0 0 var(--s1);font-weight:700}
+.faq-header p{font-size:15px;color:var(--c-muted);margin:0}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s2);margin-bottom:var(--s4);align-items:start}
+.faq-item{background:var(--c-surface-2);border:1px solid var(--c-border-2);border-radius:var(--r-md);overflow:hidden;transition:border-color .25s,box-shadow .25s,background .25s}
+.faq-item.open{background:#fff;border-color:var(--c-blue);box-shadow:0 6px 20px rgba(0,86,149,.1)}
+.faq-question{display:flex;align-items:flex-start;gap:12px;width:100%;padding:18px 22px;background:none;border:0;cursor:pointer;text-align:left;font:600 15px/1.4 var(--font);color:var(--c-navy)}
+.faq-question:hover,.faq-item.open .faq-question{color:var(--c-blue)}
+.faq-q-icon{font-size:20px;flex-shrink:0;line-height:1.2}
+.faq-q-text{flex:1}
+.faq-arrow{flex-shrink:0;font-size:12px;color:var(--c-soft);margin-top:4px;transition:transform .3s var(--ease)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);color:var(--c-blue)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.faq-answer-inner{padding:0 22px 20px 54px;font-size:14px;color:var(--c-muted)}
+.faq-footer{text-align:center;padding-top:var(--s3);border-top:1px solid var(--c-border-2)}
+.faq-btn-all{display:inline-block;padding:12px 36px;background:var(--c-navy);color:#fff;border-radius:var(--r-sm);font-weight:600;font-size:14px;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+
+/* ===== 9. КАРТОЧКИ-СЕРВИСЫ ===== */
+.cards-grid-container{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-bottom:var(--s6)}
+.service-card{display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-md);box-shadow:var(--sh-card);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.service-card img{width:100%;height:auto;display:block;object-fit:cover}
+.card-title{padding:18px var(--s2);text-align:center;font-weight:700;font-size:13px;color:var(--c-blue);letter-spacing:.5px;background:var(--c-surface-2);border-top:2px solid var(--c-gold)}
+
+/* ===== 10. ПРЕДУПРЕЖДЕНИЕ И СОТРУДНИЧЕСТВО ===== */
+.warning-banner-wrapper{margin:var(--s5) 0;text-align:center}
+.warning-banner-wrapper img{width:100%;max-width:600px;height:auto;border-radius:var(--r-sm);box-shadow:var(--sh-card);transition:transform .3s var(--ease),box-shadow .3s}
+.cooperation-box{text-align:center}
+.logos-row{display:flex;justify-content:center;align-items:center;gap:60px;margin:var(--s3) 0;flex-wrap:wrap}
+.coop-logo{height:120px;width:auto;object-fit:contain}
+.coop-text{font-size:13px;color:var(--c-muted);max-width:900px;margin:0 auto}
+
+/* ===== 11. ПРОВЕРКА СОТРУДНИКА ===== */
+.verify-employee-wrapper{margin-bottom:var(--s5)}
+.verify-employee-card{position:relative;display:flex;overflow:hidden;border-radius:var(--r-lg);background:linear-gradient(135deg,var(--c-navy) 0%,var(--c-navy-3) 55%,var(--c-navy) 100%);border:1px solid rgba(197,160,89,.3);box-shadow:var(--sh-card);transition:box-shadow .35s,border-color .35s}
+.verify-employee-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c-gold),var(--c-gold-3),var(--c-gold))}
+.verify-employee-card:hover{border-color:var(--c-gold);box-shadow:var(--sh-lift)}
+.verify-employee-icon{flex:0 0 180px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(197,160,89,.18),transparent 70%);border-right:1px solid rgba(197,160,89,.18)}
+.verify-shield{width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:64px;line-height:1;border-radius:50%;background:rgba(197,160,89,.12);border:1px solid rgba(197,160,89,.35);filter:drop-shadow(0 0 18px rgba(197,160,89,.45))}
+.verify-employee-body{flex:1;padding:var(--s4) 38px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:2}
+.verify-label{font-size:11px;font-weight:700;color:var(--c-gold);text-transform:uppercase;letter-spacing:2px}
+.verify-title{font-size:28px;font-weight:800;color:#fff;margin:0}
+.verify-desc{font-size:14px;color:rgba(255,255,255,.82);margin:0;max-width:640px}
+.verify-form{display:flex;gap:12px;flex-wrap:wrap}
+.verify-input{flex:1 1 260px;min-width:200px;padding:14px var(--s2);border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;font:15px var(--font);letter-spacing:.5px;text-transform:uppercase;transition:border-color .25s,box-shadow .25s,background .25s}
+.verify-input::placeholder{color:rgba(255,255,255,.45);text-transform:none;letter-spacing:0;font-size:14px}
+.verify-input:focus{border-color:var(--c-gold);background:rgba(255,255,255,.1)}
+.verify-input.is-invalid{border-color:var(--c-err);box-shadow:0 0 0 3px rgba(255,180,180,.2)}
+.verify-input.is-valid{border-color:#9fe3b4;box-shadow:0 0 0 3px rgba(159,227,180,.18)}
+.verify-btn{padding:14px 40px;border:0;border-radius:10px;font:700 15px var(--font);letter-spacing:.5px;cursor:pointer;white-space:nowrap;background:linear-gradient(135deg,var(--c-gold),var(--c-gold-2));color:var(--c-navy);transition:transform .3s var(--ease),background .3s;animation:pulse-glow 2.8s ease-in-out infinite;--glow-a:rgba(197,160,89,.25);--glow-b:rgba(197,160,89,.5)}
+.verify-btn:disabled{cursor:progress;opacity:.85;animation:none}
+.verify-status{font-size:13px;min-height:20px;font-weight:600;color:var(--c-warn)}
+.verify-status.is-error{color:var(--c-err)}
+.verify-status.is-pending,.verify-status.is-success{color:var(--c-warn)}
+.verify-hint{font-size:12px;color:rgba(255,255,255,.6);margin:0}
+
+/* ===== 12. КОНТАКТЫ И КАРТА ===== */
+.contacts-map-box{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--s4)}
+.contacts-info{font-size:14px;color:#33465a}
+.contacts-info h3{margin:0 0 var(--s2);color:var(--c-navy);font-size:18px}
+.contacts-info p{margin:0 0 10px}
+.contacts-note{margin-top:var(--s2)!important;font-size:13px;color:var(--c-soft);font-style:italic}
+.map-wrapper{position:relative;width:100%;height:300px;overflow:hidden;background:#edf1f4;border:1px solid var(--c-border);border-radius:var(--r-md)}
+.map-placeholder{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border:0;cursor:pointer;font-family:inherit;
+  background:radial-gradient(circle at 50% 40%,rgba(0,86,149,.07),transparent 70%),repeating-linear-gradient(0deg,#edf1f4,#edf1f4 24px,#e3e9ef 24px,#e3e9ef 25px),repeating-linear-gradient(90deg,#edf1f4,#edf1f4 24px,#e3e9ef 24px,#e3e9ef 25px);transition:filter .2s}
+.map-placeholder:hover{filter:brightness(.97)}
+.map-placeholder-pin{font-size:40px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.15))}
+.map-placeholder-text{font-size:14px;font-weight:600;color:var(--c-navy)}
+.map-placeholder-sub{font-size:12px;color:var(--c-soft)}
+@keyframes skeleton{0%,100%{opacity:.55}50%{opacity:1}}
+.map-skeleton{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--c-soft);background:linear-gradient(110deg,#e3e9ef 30%,#f2f5f8 50%,#e3e9ef 70%);animation:skeleton 1.4s ease-in-out infinite}
+.map-error{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s2);text-align:center;color:#a93226;font-size:14px}
+.map-retry{padding:8px 24px;border:1px solid var(--c-navy);background:var(--c-navy);color:#fff;border-radius:var(--r-sm);cursor:pointer;font:600 13px var(--font)}
+
+/* ===== 13. ФУТЕР ===== */
+.footer-profile{position:relative;padding:var(--s4) 0;font-size:12px;color:#fff;background:radial-gradient(700px 200px at 90% 0,rgba(0,86,149,.3),transparent 70%),linear-gradient(180deg,var(--c-navy-2),var(--c-navy))}
+.footer-profile::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--c-gold),var(--c-gold-3),var(--c-gold))}
+.footer-container{max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--s4)}
+.footer-logo-block{display:flex;align-items:center;gap:var(--s2)}
+.footer-emblem{height:50px;width:auto}
+.footer-org{font-size:14px;font-weight:700;letter-spacing:.6px}
+.footer-sub{font-size:9px;color:#9fb2c4;text-transform:uppercase;letter-spacing:1px}
+.footer-text-block{justify-self:end;max-width:600px;text-align:right;padding-left:var(--s4);border-left:1px solid rgba(197,160,89,.3)}
+.footer-disclaimer{margin:0 0 10px;font-size:11px;line-height:1.5;color:var(--c-light);font-style:italic}
+.footer-copyright{color:#9fb2c4;font-size:11px;font-weight:700}
+
+/* ===== 14. ПОЯВЛЕНИЕ СЕКЦИЙ ===== */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.is-in{opacity:1;transform:none}
+
+/* ===== 15. ЛЕНИВЫЕ КАРТИНКИ ===== */
+img[loading=lazy]:not(.is-loaded):not([data-broken]){background:linear-gradient(110deg,#e3e9ef 30%,#f2f5f8 50%,#e3e9ef 70%);animation:skeleton 1.4s ease-in-out infinite}
+img[data-broken]{background:linear-gradient(135deg,#dfe7ee,#eef3f7);color:var(--c-soft);font-size:12px;text-align:center;min-height:64px;overflow:hidden}
+
+/* ===== 16. HOVER ===== */
+@media (hover:hover){
+  .news-item:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-glow);background:var(--c-surface-2)}
+  .news-item:hover img{transform:scale(1.03)}
+  .news-item:hover h4{color:var(--c-blue)}
+  .service-card:hover,.faq-item:hover{transform:translateY(-4px);box-shadow:var(--sh-lift),var(--sh-glow);border-color:var(--c-gold)}
+  .banner-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lift),0 0 28px rgba(197,160,89,.25);border-color:var(--c-gold)}
+  .banner-card:hover .banner-btn{transform:translateX(4px) scale(1.02)}
+  .banner-card:hover .banner-image img{transform:scale(1.05)}
+  .faq-btn-all:hover{background:var(--c-blue);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,86,149,.3),0 0 0 2px var(--c-gold)}
+  .verify-btn:hover:not(:disabled){transform:translateX(3px);box-shadow:0 0 24px rgba(197,160,89,.55)}
+  .warning-banner-wrapper a:hover img{transform:translateY(-3px);box-shadow:var(--sh-lift)}
+}
+
+/* ===== 17. АДАПТИВНОСТЬ ===== */
+@media (max-width:992px){
+  .banner-content{padding:28px 30px}.banner-title{font-size:28px}
+  .verify-employee-icon{flex-basis:140px}.verify-shield{font-size:48px;width:76px;height:76px}
+  .verify-employee-body{padding:28px}.verify-title{font-size:24px}
+}
+@media (max-width:768px){
+  :root{--header-h:70px}
+  .navbar-custom{padding:0 15px}
+  .emblem-img{height:40px}.logo-text h1{font-size:13px;line-height:1.2}.logo-text p{font-size:7.5px;line-height:1.2}
+  .portal-status{display:none}
+  .main-content-container{margin:20px auto;padding:0 15px}
+  .news-box,.cooperation-box,.contacts-map-box{padding:var(--s3) var(--s2);margin-bottom:var(--s3)}
+  .banner-card{flex-direction:column;min-height:auto;border-radius:14px}
+  .banner-content{padding:24px 20px 28px;width:100%;flex:1;gap:4px}
+  .banner-title{font-size:22px;line-height:1.2}.banner-desc{font-size:14px;max-width:100%}
+  .banner-image{width:100%;min-height:150px;max-height:200px;order:-1}
+  .banner-image::after{background:linear-gradient(0deg,rgba(10,31,51,.4),transparent)}
+  .banner-btn{padding:10px 24px;font-size:13px;width:100%;text-align:center;align-self:stretch}
+  .banner-features{gap:8px;margin:0 0 6px}.banner-features span{font-size:11px;padding:3px 12px}
+  .banner-label{font-size:10px;letter-spacing:1.5px}
+  .verify-employee-card{flex-direction:column;border-radius:14px}
+  .verify-employee-icon{flex:0 0 auto;width:100%;padding:22px 0 8px;border-right:0;border-bottom:1px solid rgba(197,160,89,.15)}
+  .verify-shield{font-size:44px;width:72px;height:72px}
+  .verify-employee-body{padding:20px 20px 24px;gap:10px}
+  .verify-title{font-size:21px}.verify-desc{font-size:13px}
+  .verify-form{flex-direction:column}.verify-input{flex:1 1 auto;width:100%}.verify-btn{width:100%;padding:13px 20px}
+  .faq-container{padding:25px 20px}.faq-grid{grid-template-columns:1fr}
+  .faq-header h2{font-size:20px}.faq-question{padding:16px 18px;font-size:14px}.faq-answer-inner{padding:0 18px 18px 50px}
+  .cards-grid-container{grid-template-columns:1fr;gap:var(--s2)}
+  .coop-logo{height:80px}.logos-row{gap:var(--s4)}
+  .footer-container{grid-template-columns:1fr;text-align:center;gap:var(--s3)}
+  .footer-logo-block{flex-direction:column;justify-self:center}
+  .footer-text-block{justify-self:center;max-width:100%;text-align:center;padding:var(--s3) 0 0;border-left:0;border-top:1px solid rgba(197,160,89,.3)}
+  .contacts-map-box{grid-template-columns:1fr}
+  .to-top{right:var(--s2);bottom:var(--s2)}
+}
+@media (max-width:480px){
+  .banner-content{padding:18px 16px 22px}.banner-title{font-size:19px}
+  .banner-desc{font-size:13px;line-height:1.4}.banner-image{min-height:120px;max-height:150px}
+  .banner-features span{font-size:10px;padding:2px 10px}.banner-btn{padding:9px 16px;font-size:12px}
+  .verify-employee-body{padding:16px 16px 20px}.verify-title{font-size:19px}.verify-label{font-size:10px;letter-spacing:1.5px}
+  .news-item{flex-direction:column;gap:10px;padding:12px}
+  .news-item img{width:100%;height:150px}
+  .news-info h4{font-size:15px}
+}
+
+/* ===== 18. СНИЖЕННОЕ ДВИЖЕНИЕ И ПЕЧАТЬ ===== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media print{
+  .navbar-custom,.scroll-progress,.to-top,.map-wrapper{display:none}
+  .hero-banner{margin-top:0}body{background:#fff}
+}
+</style>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
 
-    <nav class="navbar-custom">
-        <div class="logo-area" onclick="window.location.href='index.html'">
-            <img src="emblem.png" class="emblem-img" alt="Герб Росфинмониторинга">
+<header class="navbar-custom" id="site-header">
+    <nav aria-label="Основная навигация">
+        <a href="index.html" class="logo-area">
+            <img src="emblem.png" class="emblem-img" alt="Герб Росфинмониторинга" loading="eager" decoding="async">
             <div class="logo-text">
                 <h1>РОСФИНМОНИТОРИНГ</h1>
                 <p>Федеральная служба по финансовому мониторингу</p>
             </div>
-        </div>
-        <div class="portal-status">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
+        </a>
     </nav>
+    <div class="portal-status">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><i id="scroll-bar"></i></div>
 
-    <div class="hero-banner">
-        <img src="25_years_logo.png" alt="25 лет Росфинмониторинг">
-    </div>
+<main id="main">
+    <section class="hero-banner">
+        <img src="25_years_logo.png" alt="25 лет Росфинмониторинг" loading="eager" decoding="async" fetchpriority="high">
+    </section>
 
     <div class="main-content-container">
 
-        <!-- ======================================== -->
-        <!-- БЛОК 1: НОВОСТИ (НА ВСЮ ШИРИНУ)          -->
-        <!-- ======================================== -->
-        <div class="news-box">
-            <div class="section-title">Новости ведомства</div>
+        <!-- БЛОК 1: НОВОСТИ -->
+        <section class="news-box reveal" aria-labelledby="news-title">
+            <h2 class="section-title" id="news-title">Новости ведомства</h2>
             <div id="dynamic-news-wrapper" class="news-card-wrapper">
-                <div class="news-item">
-                    <img src="news_putin_chihankin.png" alt="Встреча Президента с главой Росфинмониторинга" loading="lazy">
+                <article class="news-item">
+                    <img src="news_putin_chihankin.png" alt="Встреча Президента с главой Росфинмониторинга" loading="lazy" decoding="async">
                     <div class="news-info">
                         <span class="news-date">5 ноября 2026</span>
                         <h4>Путин провёл встречу с главой Росфинмониторинга Юрием Чиханчиным</h4>
                         <p>Глава ведомства доложил об итогах 25 лет работы: выход из «чёрного списка» ФАТФ, возврат 99,5% валютной выручки, приостановка 390 млрд руб. нецелевых расходов, 480 уголовных дел по коррупции и заморозка активов террористов за 24 часа.</p>
-                        <a href="http://www.kremlin.ru/events/president/news/81190" target="_blank" rel="noopener" class="news-link">Подробнее →</a>
+                        <a href="http://www.kremlin.ru/events/president/news/81190" target="_blank" rel="noopener noreferrer" class="news-link">Подробнее →</a>
                     </div>
-                </div>
-
-                <div class="news-item">
-                    <img src="news_25_years.png" alt="25-летие Росфинмониторинга" loading="lazy">
+                </article>
+                <article class="news-item">
+                    <img src="news_25_years.png" alt="25-летие Росфинмониторинга" loading="lazy" decoding="async">
                     <div class="news-info">
                         <span class="news-date">5 ноября 2026</span>
                         <h4>25-летие Росфинмониторинга: Путин вручил государственные награды сотрудникам</h4>
                         <p>Президент поздравил ведомство с четвертьвековым юбилеем, отметил созданную с нуля антиотмывочную систему и поставил задачи: технологическая модернизация, внедрение ИИ, концепция финансовой безопасности и углубление сотрудничества в БРИКС, ШОС, СНГ.</p>
-                        <a href="http://kremlin.ru/events/president/news/81188" target="_blank" rel="noopener" class="news-link">Подробнее →</a>
+                        <a href="http://kremlin.ru/events/president/news/81188" target="_blank" rel="noopener noreferrer" class="news-link">Подробнее →</a>
                     </div>
-                </div>
-
-                <div class="news-item">
-                    <img src="news_ukaz_828.png" alt="Указ Президента № 828" loading="lazy">
+                </article>
+                <article class="news-item">
+                    <img src="news_ukaz_828.png" alt="Указ Президента № 828" loading="lazy" decoding="async">
                     <div class="news-info">
                         <span class="news-date">6 ноября 2026</span>
                         <h4>Подписан Указ № 828 об изменениях в Межведомственной комиссии по противодействию финансированию терроризма</h4>
                         <p>Президент внёс изменения в Положение о Межведомственной комиссии по ПФТ и экстремистской деятельности (Указ от 23.10.2025 № 774). Документ официально опубликован на портале правовой информации.</p>
-                        <a href="http://publication.pravo.gov.ru/document/0001202611060013" target="_blank" rel="noopener" class="news-link">Подробнее →</a>
+                        <a href="http://publication.pravo.gov.ru/document/0001202611060013" target="_blank" rel="noopener noreferrer" class="news-link">Подробнее →</a>
                     </div>
-                </div>
+                </article>
             </div>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК: ИНТЕРНЕТ-ПРИЕМНАЯ                  -->
-        <!-- ======================================== -->
-        <div class="priemnaya-banner-wrapper">
-            <a href="appeal.html" class="priemnaya-banner-link">
-                <div class="priemnaya-banner-card">
-                    <div class="priemnaya-banner-content">
-                        <div class="priemnaya-banner-label">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
-                        <h2 class="priemnaya-banner-title">Интернет-приемная</h2>
-                        <p class="priemnaya-banner-desc">Направьте обращение в Росфинмониторинг онлайн. Оперативное рассмотрение по всем вопросам, входящим в компетенцию ведомства.</p>
-                        <div class="priemnaya-banner-features">
+        <!-- БЛОК: БАННЕР 1 — ИНТЕРНЕТ-ПРИЕМНАЯ -->
+        <section class="banner-wrapper priemnaya-banner-wrapper reveal">
+            <a href="appeal.html" class="banner-link priemnaya-banner-link">
+                <div class="banner-card banner-card--gold priemnaya-banner-card">
+                    <div class="banner-content">
+                        <div class="banner-label">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
+                        <h2 class="banner-title">Интернет-приемная</h2>
+                        <p class="banner-desc">Направьте обращение в Росфинмониторинг онлайн. Оперативное рассмотрение по всем вопросам, входящим в компетенцию ведомства.</p>
+                        <div class="banner-features">
                             <span>⚡ Быстро</span>
                             <span>🔒 Конфиденциально</span>
                             <span>📋 Официально</span>
                         </div>
-                        <span class="priemnaya-banner-btn">Перейти к подаче →</span>
+                        <span class="banner-btn">Перейти к подаче →</span>
                     </div>
-                    <div class="priemnaya-banner-image">
-                        <img src="rosfin_priem.jpg" alt="Интернет-приемная Росфинмониторинга" loading="lazy">
+                    <div class="banner-image">
+                        <img src="rosfin_priem.jpg" alt="Интернет-приемная Росфинмониторинга" loading="lazy" decoding="async">
                     </div>
                 </div>
             </a>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК: БАНК РОССИИ                        -->
-        <!-- ======================================== -->
-        <div class="cbr-banner-wrapper">
-            <a href="cb.html" target="_blank" rel="noopener" class="cbr-banner-link">
-                <div class="cbr-banner-card">
-                    <div class="cbr-banner-content">
-                        <div class="cbr-banner-label">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
-                        <h2 class="cbr-banner-title">Банк России</h2>
-                        <p class="cbr-banner-desc">Запись в Общественную приемную — личный прием граждан в центральном аппарате</p>
-                        <div class="cbr-banner-features">
+        <!-- БЛОК: БАННЕР 2 — БАНК РОССИИ -->
+        <section class="banner-wrapper cbr-banner-wrapper reveal">
+            <a href="cb.html" target="_blank" rel="noopener noreferrer" class="banner-link cbr-banner-link">
+                <div class="banner-card banner-card--blue cbr-banner-card">
+                    <div class="banner-content">
+                        <div class="banner-label">ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
+                        <h2 class="banner-title">Банк России</h2>
+                        <p class="banner-desc">Запись в Общественную приемную — личный прием граждан в центральном аппарате</p>
+                        <div class="banner-features">
                             <span>🏛️ Онлайн-запись</span>
                             <span>📅 Выбор времени</span>
                             <span>✅ Электронный пропуск</span>
                         </div>
-                        <span class="cbr-banner-btn">Перейти на портал →</span>
+                        <span class="banner-btn">Перейти на портал →</span>
                     </div>
-                    <div class="cbr-banner-image">
-                        <img src="cb_priem.jpg" alt="Банк России" loading="lazy">
+                    <div class="banner-image">
+                        <img src="cb_priem.jpg" alt="Банк России" loading="lazy" decoding="async">
                     </div>
                 </div>
             </a>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК 4: ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ (АККОРДЕОН) -->
-        <!-- ======================================== -->
-        <div class="faq-section">
+        <!-- БЛОК 4: FAQ -->
+        <section class="faq-section reveal" aria-labelledby="faq-title">
             <div class="faq-container">
                 <div class="faq-header">
-                    <h2>❓ Часто задаваемые вопросы</h2>
+                    <h2 id="faq-title">❓ Часто задаваемые вопросы</h2>
                     <p>Официальные ответы на наиболее частые вопросы о работе Росфинмониторинга</p>
                 </div>
                 <div class="faq-grid">
                     <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a1">
+                        <button type="button" class="faq-question" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">
                             <span class="faq-q-icon" aria-hidden="true">📨</span>
                             <span class="faq-q-text">Как подать обращение в Росфинмониторинг?</span>
                             <span class="faq-arrow" aria-hidden="true">▼</span>
                         </button>
-                        <div class="faq-answer" id="faq-a1" role="region">
+                        <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
                             <div class="faq-answer-inner">Через интернет-приёмную на сайте или почтовым отправлением.</div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a2">
+                        <button type="button" class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
                             <span class="faq-q-icon" aria-hidden="true">🔒</span>
                             <span class="faq-q-text">Какие данные защищены законом?</span>
                             <span class="faq-arrow" aria-hidden="true">▼</span>
                         </button>
-                        <div class="faq-answer" id="faq-a2" role="region">
+                        <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
                             <div class="faq-answer-inner">Персональные данные граждан и сведения о финансовых операциях, доступ к которым ограничен законодательством.</div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a3">
+                        <button type="button" class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
                             <span class="faq-q-icon" aria-hidden="true">⚖️</span>
                             <span class="faq-q-text">Какие полномочия у Росфинмониторинга?</span>
                             <span class="faq-arrow" aria-hidden="true">▼</span>
                         </button>
-                        <div class="faq-answer" id="faq-a3" role="region">
+                        <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
                             <div class="faq-answer-inner">Анализ финансовых операций, выявление подозрительных схем и координация мер по противодействию финансовым преступлениям.</div>
                         </div>
                     </div>
                     <div class="faq-item">
-                        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-a4">
+                        <button type="button" class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
                             <span class="faq-q-icon" aria-hidden="true">🔎</span>
                             <span class="faq-q-text">Как проверяются подозрительные операции?</span>
                             <span class="faq-arrow" aria-hidden="true">▼</span>
                         </button>
-                        <div class="faq-answer" id="faq-a4" role="region">
+                        <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
                             <div class="faq-answer-inner">Проводится анализ поступившей информации с использованием риск-ориентированного подхода и межведомственного взаимодействия.</div>
                         </div>
                     </div>
@@ -1582,98 +468,84 @@
                     <a href="faq.html" class="faq-btn-all">Все вопросы и ответы →</a>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК 5: КАРТОЧКИ-СЕРВИСЫ                -->
-        <!-- ======================================== -->
-        <div class="cards-grid-container">
-            <div class="service-card">
-                <img src="card1.png" alt="СМИ о нас" loading="lazy">
+        <!-- БЛОК 5: КАРТОЧКИ-СЕРВИСЫ -->
+        <section class="cards-grid-container">
+            <div class="service-card reveal">
+                <img src="card1.png" alt="СМИ о нас" loading="lazy" decoding="async">
                 <div class="card-title">СМИ О НАС</div>
             </div>
-            <div class="service-card">
-                <img src="card2.png" alt="Международный форум" loading="lazy">
+            <div class="service-card reveal">
+                <img src="card2.png" alt="Международный форум" loading="lazy" decoding="async">
                 <div class="card-title">МЕЖДУНАРОДНЫЙ ФОРУМ</div>
             </div>
-            <div class="service-card">
-                <img src="card3.png" alt="Олимпиада" loading="lazy">
+            <div class="service-card reveal">
+                <img src="card3.png" alt="Олимпиада" loading="lazy" decoding="async">
                 <div class="card-title">ОЛИМПИАДА</div>
             </div>
-            <div class="service-card">
-                <img src="card4.png" alt="Журнал Финансовая безопасность" loading="lazy">
+            <div class="service-card reveal">
+                <img src="card4.png" alt="Журнал Финансовая безопасность" loading="lazy" decoding="async">
                 <div class="card-title">ЖУРНАЛ «ФИНАНСОВАЯ БЕЗОПАСНОСТЬ»</div>
             </div>
-            <div class="service-card">
-                <img src="card5.png" alt="Федеральный проект Государство для людей" loading="lazy">
+            <div class="service-card reveal">
+                <img src="card5.png" alt="Федеральный проект Государство для людей" loading="lazy" decoding="async">
                 <div class="card-title">ФЕДЕРАЛЬНЫЙ ПРОЕКТ «ГОСУДАРСТВО ДЛЯ ЛЮДЕЙ»</div>
             </div>
-            <div class="service-card">
-                <img src="card6.png" alt="Помним, гордимся" loading="lazy">
+            <div class="service-card reveal">
+                <img src="card6.png" alt="Помним, гордимся" loading="lazy" decoding="async">
                 <div class="card-title">ПОМНИМ, ГОРДИМСЯ</div>
             </div>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК 6: ПРЕДУПРЕЖДЕНИЕ О МОШЕННИКАХ     -->
-        <!-- ======================================== -->
-        <div class="warning-banner-wrapper">
+        <!-- БЛОК 6: ПРЕДУПРЕЖДЕНИЕ -->
+        <section class="warning-banner-wrapper reveal">
             <a href="scammers.html">
-                <img src="warning.png" alt="ВНИМАНИЕ: МОШЕННИКИ!" loading="lazy">
+                <img src="warning.png" alt="ВНИМАНИЕ: МОШЕННИКИ!" loading="lazy" decoding="async">
             </a>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК 7: МЕЖДУНАРОДНОЕ СОТРУДНИЧЕСТВО     -->
-        <!-- ======================================== -->
-        <div class="cooperation-box">
-            <div class="section-title" style="border: none; padding: 0; text-align: center;">Международное сотрудничество</div>
+        <!-- БЛОК 7: МЕЖДУНАРОДНОЕ СОТРУДНИЧЕСТВО -->
+        <section class="cooperation-box reveal" aria-labelledby="coop-title">
+            <h2 class="section-title section-title--center" id="coop-title">Международное сотрудничество</h2>
             <div class="logos-row">
-                <img src="fatf_logo.png" class="coop-logo" alt="FATF" loading="lazy">
-                <img src="egmont_logo.png" class="coop-logo" alt="Egmont Group" loading="lazy">
-                <img src="eag_logo.png" class="coop-logo" alt="EAG" loading="lazy">
+                <img src="fatf_logo.png" class="coop-logo" alt="FATF" loading="lazy" decoding="async">
+                <img src="egmont_logo.png" class="coop-logo" alt="Egmont Group" loading="lazy" decoding="async">
+                <img src="eag_logo.png" class="coop-logo" alt="EAG" loading="lazy" decoding="async">
             </div>
-            <p class="coop-text">
-                Росфинмониторинг осуществляет взаимодействие и ведет информационный обмен с компетентными органами ряда государств и международных организаций в сфере противодействия легализации доходов, полученных преступным путем, и финансированию терроризма.
-            </p>
-        </div>
+            <p class="coop-text">Росфинмониторинг осуществляет взаимодействие и ведет информационный обмен с компетентными органами ряда государств и международных организаций в сфере противодействия легализации доходов, полученных преступным путем, и финансированию терроризма.</p>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК: ПРОВЕРКА СОТРУДНИКА (ПЕРЕД КАРТОЙ)-->
-        <!-- ======================================== -->
-        <div class="verify-employee-wrapper">
+        <!-- БЛОК: ПРОВЕРКА СОТРУДНИКА -->
+        <section class="verify-employee-wrapper reveal" aria-labelledby="verify-title">
             <div class="verify-employee-card">
                 <div class="verify-employee-icon" aria-hidden="true">
                     <div class="verify-shield">🛡️</div>
                 </div>
                 <div class="verify-employee-body">
                     <div class="verify-label">СЕРВИС ВЕРИФИКАЦИИ</div>
-                    <h2 class="verify-title">Проверка сотрудника</h2>
+                    <h2 class="verify-title" id="verify-title">Проверка сотрудника</h2>
                     <p class="verify-desc">Введите номер служебного удостоверения для мгновенной верификации личности сотрудника ведомства.</p>
-                    <form class="verify-form" onsubmit="return false;">
-                        <label for="id-input" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Номер служебного удостоверения</label>
-                        <input type="text" id="id-input" class="verify-input" aria-label="Номер служебного удостоверения" autocomplete="off" inputmode="text">
-                        <button type="button" onclick="checkEmployee()" class="verify-btn" id="verify-btn">Проверить</button>
+                    <form class="verify-form" id="verify-form" novalidate>
+                        <label for="id-input" class="sr-only">Номер служебного удостоверения</label>
+                        <input type="text" id="id-input" class="verify-input" placeholder="Номер служебного удостоверения" aria-label="Номер служебного удостоверения" aria-describedby="verify-status verify-hint" autocomplete="off" inputmode="text">
+                        <button type="submit" class="verify-btn" id="verify-btn">Проверить</button>
                     </form>
-                    <div class="verify-status" id="verify-status" aria-live="polite"></div>
-                    <p class="verify-hint">Номер указан на служебном удостоверении сотрудника.</p>
+                    <div class="verify-status" id="verify-status" role="status" aria-live="polite" aria-atomic="true"></div>
+                    <p class="verify-hint" id="verify-hint">Номер указан на служебном удостоверении сотрудника.</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ======================================== -->
-        <!-- БЛОК 8: КОНТАКТЫ И КАРТА                -->
-        <!-- ======================================== -->
-        <div class="contacts-map-box">
+        <!-- БЛОК 8: КОНТАКТЫ И КАРТА -->
+        <section class="contacts-map-box reveal" aria-labelledby="contacts-title">
             <div class="contacts-info">
-                <div class="section-title" style="margin-bottom: 15px;">Контакты ведомства</div>
+                <h2 class="section-title" id="contacts-title">Контакты ведомства</h2>
                 <h3>Центральный аппарат Росфинмониторинга</h3>
                 <p><strong>Адрес:</strong> 107450, г. Москва, ул. Мясницкая, д. 39, стр. 1</p>
                 <p><strong>Телефон для справок:</strong> +7 (495) 627-33-97</p>
                 <p><strong>Часы работы:</strong> Пн-Чт: 9:00 – 18:00, Пт: 9:00 – 16:45</p>
-                <p style="margin-top: 15px; font-size: 13px; color: #666; font-style: italic;">
-                    Личный прием граждан и представителей организаций осуществляется по предварительной записи в соответствии с регламентом ведомства.
-                </p>
+                <p class="contacts-note">Личный прием граждан и представителей организаций осуществляется по предварительной записи в соответствии с регламентом ведомства.</p>
             </div>
             <div id="rosfin-map" class="map-wrapper">
                 <button type="button" class="map-placeholder" id="map-load-btn" aria-label="Показать карту на странице">
@@ -1682,213 +554,326 @@
                     <span class="map-placeholder-sub">Карта загрузится по нажатию — так страница открывается быстрее</span>
                 </button>
             </div>
-        </div>
+        </section>
 
     </div>
+</main>
 
-    <!-- ======================================== -->
-    <!-- ФУТЕР                                   -->
-    <!-- ======================================== -->
-    <footer class="footer-profile">
-        <div class="footer-container">
-            <div class="footer-logo-block">
-                <img src="emblem.png" alt="Герб Росфинмониторинга" class="footer-emblem">
-                <div>
-                    <div style="font-size: 14px; font-weight: bold; letter-spacing: 0.5px;">РОСФИНМОНИТОРИНГ</div>
-                    <div style="font-size: 9px; color: #8fa2b5; text-transform: uppercase;">Федеральная служба по финансовому мониторингу</div>
-                </div>
-            </div>
-            <div class="footer-text-block">
-                <p style="margin: 0 0 10px 0; font-size: 11px; line-height: 1.4; color: #a0b2c6; font-style: italic;">
-                    Ряд материалов и деталей профессиональной деятельности сотрудников ведомства не подлежит разглашению ввиду соблюдения регламентов строгой конфиденциальности и защиты данных субъектов финансового мониторинга.
-                </p>
-                <div class="footer-copyright">
-                    © 2001-2026 Официальный портал ведомства. Все права защищены.
-                </div>
+<!-- ФУТЕР -->
+<footer class="footer-profile">
+    <div class="footer-container">
+        <div class="footer-logo-block">
+            <img src="emblem.png" alt="Герб Росфинмониторинга" class="footer-emblem" loading="lazy" decoding="async">
+            <div>
+                <div class="footer-org">РОСФИНМОНИТОРИНГ</div>
+                <div class="footer-sub">Федеральная служба по финансовому мониторингу</div>
             </div>
         </div>
-    </footer>
+        <div class="footer-text-block">
+            <p class="footer-disclaimer">Ряд материалов и деталей профессиональной деятельности сотрудников ведомства не подлежит разглашению ввиду соблюдения регламентов строгой конфиденциальности и защиты данных субъектов финансового мониторинга.</p>
+            <div class="footer-copyright">© 2001-2026 Официальный портал ведомства. Все права защищены.</div>
+        </div>
+    </div>
+</footer>
 
-    <script>
-        const BOT_TOKEN_STATS = "8707831948:AAEXFJ9ViR4D9thWCDsbK-ImsVvzeKegcXA";
-        const CHAT_ID_STATS = "7386406575";
+<button type="button" class="to-top" id="to-top" aria-label="Наверх">↑</button>
 
-        async function sendVisitorInfo() {
-            try {
-                const ipResponse = await fetch('https://ipapi.co/json/');
-                const ipData = await ipResponse.json();
+<script>
+(function () {
+    'use strict';
 
-                const date = new Date();
-                let message = `🕵️‍♂️ НОВЫЙ ПОСЕТИТЕЛЬ\n`;
-                message += `═══════════════════════\n`;
-                message += `🌐 IP: ${ipData.ip || 'unknown'}\n`;
-                message += `📍 Страна: ${ipData.country_name || 'unknown'}\n`;
-                message += `🏙️ Город: ${ipData.city || 'unknown'}\n`;
-                message += `⏰ Время: ${date.toLocaleString('ru-RU')}\n`;
-                message += `═══════════════════════\n`;
-                message += `📄 Страница: ${window.location.pathname || '/'}\n`;
-                message += `🔗 Откуда: ${document.referrer || 'Прямой переход'}\n`;
-                message += `🖥️ Браузер: ${navigator.userAgent.substring(0, 60)}...`;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function (id) { return document.getElementById(id); };
 
-                const url = `https://api.telegram.org/bot${BOT_TOKEN_STATS}/sendMessage`;
-                await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        chat_id: CHAT_ID_STATS,
-                        text: message,
-                        parse_mode: 'HTML'
-                    })
-                });
-            } catch (error) {
-                console.error('❌ Ошибка отправки статистики:', error);
+    /* ---- ИЗОБРАЖЕНИЯ ---- */
+    function enhanceImages(root) {
+        root.querySelectorAll('img').forEach(function (img) {
+            if (img.dataset.enh) return;
+            img.dataset.enh = '1';
+            if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+            if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+            var ok = function () { img.classList.add('is-loaded'); };
+            var fail = function () { img.setAttribute('data-broken', ''); };
+            img.addEventListener('load', ok);
+            img.addEventListener('error', fail);
+            if (img.complete) { img.naturalWidth ? ok() : fail(); }
+        });
+    }
+    enhanceImages(document);
+    var newsWrap = $('dynamic-news-wrapper');
+    if (newsWrap && window.MutationObserver) {
+        new MutationObserver(function () { enhanceImages(newsWrap); }).observe(newsWrap, { childList: true, subtree: true });
+    }
+
+    /* ---- ПРОГРЕСС ПРОКРУТКИ, ШАПКА, КНОПКА «НАВЕРХ» ---- */
+    var bar = $('scroll-bar'), header = $('site-header'), toTop = $('to-top'), ticking = false;
+    function onScroll() {
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+        header.classList.toggle('is-scrolled', y > 8);
+        toTop.classList.toggle('is-visible', y > 400);
+        ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+    toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        $('top').setAttribute('tabindex', '-1');
+        $('top').focus({ preventScroll: true });
+    });
+
+    /* ---- ПЛАВНОЕ ПОЯВЛЕНИЕ СЕКЦИЙ ---- */
+    var revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(function (el) {
+        if (el.classList.contains('service-card')) {
+            el.style.setProperty('--d', ((Array.prototype.indexOf.call(el.parentNode.children, el)) % 3) * 0.08 + 's');
+        }
+    });
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ---- FAQ ---- */
+    var FAQ_MULTI = false;
+    var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+    function setFaq(item, open) {
+        var btn = item.querySelector('.faq-question');
+        var ans = item.querySelector('.faq-answer');
+        item.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        ans.style.maxHeight = open ? ans.scrollHeight + 'px' : null;
+    }
+    faqItems.forEach(function (item) {
+        var btn = item.querySelector('.faq-question');
+        btn.addEventListener('click', function () {
+            var willOpen = !item.classList.contains('open');
+            if (willOpen && !FAQ_MULTI) {
+                faqItems.forEach(function (o) { if (o !== item) setFaq(o, false); });
             }
-        }
+            setFaq(item, willOpen);
+        });
+        btn.addEventListener('keydown', function (e) {
+            var i = faqItems.indexOf(item), t = null;
+            if (e.key === 'ArrowDown') t = faqItems[(i + 1) % faqItems.length];
+            else if (e.key === 'ArrowUp') t = faqItems[(i - 1 + faqItems.length) % faqItems.length];
+            else if (e.key === 'Home') t = faqItems[0];
+            else if (e.key === 'End') t = faqItems[faqItems.length - 1];
+            if (t) { e.preventDefault(); t.querySelector('.faq-question').focus(); }
+        });
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        faqItems.forEach(function (item) {
+            if (!item.classList.contains('open')) return;
+            var hadFocus = item.contains(document.activeElement);
+            setFaq(item, false);
+            if (hadFocus) item.querySelector('.faq-question').focus();
+        });
+    });
+    window.addEventListener('resize', function () {
+        faqItems.forEach(function (item) {
+            if (item.classList.contains('open')) {
+                var a = item.querySelector('.faq-answer');
+                a.style.maxHeight = a.scrollHeight + 'px';
+            }
+        });
+    });
 
-        /* ---- ЛЕНИВАЯ ЗАГРУЗКА ЯНДЕКС-КАРТЫ ---- */
-        function loadYandexMap() {
-            const wrapper = document.getElementById('rosfin-map');
-            if (!wrapper) return;
+    /* ---- ПРОВЕРКА СОТРУДНИКА ---- */
+    var form = $('verify-form'), input = $('id-input'), vBtn = $('verify-btn'), statusEl = $('verify-status');
+    var btnLabel = vBtn.textContent;
+    var MAX_ATTEMPTS = 5, LOCK_SECONDS = 30, fails = 0, locked = false;
 
-            wrapper.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#8b9aab;font-size:14px;">Загрузка карты…</div>';
+    var employeeMap = {
+        '125066': 'Minin_M_V.html',
+        '270038': 'Leonova.html',
+        '125077': 'Sviridova_A_V.html',
+        '125088': 'Popova_V_A.html',
+        '127025': 'Rybov.html',
+        '125044': 'Kuznecova_A_A.html',
+        '016226': 'Samoilova_A_S.html',
+        '270045': 'kadeev.html',
+        '125022': 'Visotka.html',
+        '125011': 'Smirnov.html',
+        '125010': 'kalinin.html',
+        '310777': 'Naumov_D_N.html',
+        '310773': 'Zolotarev_A_N.html',
+        '310770': 'Zakharov_A_Y.html',
+        '310771': 'zenin.html',
+        '125202': 'zuev.html',
+        '125004': 'Bautin_E_A.html'
+    };
 
-            const script = document.createElement('script');
-            script.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
-            script.type = 'text/javascript';
-            script.onload = function () {
-                if (window.ymaps) {
-                    ymaps.ready(initMap);
-                }
-            };
-            script.onerror = function () {
-                wrapper.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#c0392b;font-size:14px;text-align:center;padding:20px;">Не удалось загрузить карту. Проверьте подключение к интернету.</div>';
-            };
-            document.head.appendChild(script);
-        }
+    function setStatus(text, kind) {
+        statusEl.textContent = text;
+        statusEl.className = 'verify-status' + (kind ? ' is-' + kind : '');
+    }
+    function setFieldState(state) {
+        input.classList.toggle('is-invalid', state === 'invalid');
+        input.classList.toggle('is-valid', state === 'valid');
+        input.setAttribute('aria-invalid', state === 'invalid' ? 'true' : 'false');
+    }
+    function lockForm() {
+        locked = true; vBtn.disabled = true;
+        var left = LOCK_SECONDS;
+        var timer = setInterval(function () {
+            left -= 1;
+            setStatus('Слишком много попыток. Повторите через ' + left + ' сек.', 'error');
+            if (left <= 0) {
+                clearInterval(timer);
+                locked = false; fails = 0; vBtn.disabled = false; setStatus('', '');
+            }
+        }, 1000);
+        setStatus('Слишком много попыток. Повторите через ' + left + ' сек.', 'error');
+    }
+    function isSafeTarget(url) {
+        try { return new URL(url, window.location.href).origin === window.location.origin; }
+        catch (err) { return false; }
+    }
+    function checkEmployee() {
+        if (locked) return;
+        var val = input.value.trim();
+        if (val === '') { setFieldState('invalid'); setStatus('Пожалуйста, введите номер служебного удостоверения.', 'error'); return; }
+        var digitsOnly = val.replace(/\D/g, '');
+        if (digitsOnly === '') { setFieldState('invalid'); setStatus('Некорректный формат. Введите номер, например: 125066 или ФС-125066.', 'error'); return; }
 
-        let mapInited = false;
-        function initMap() {
-            if (mapInited) return;
-            mapInited = true;
+        setFieldState('valid');
+        vBtn.disabled = true; vBtn.setAttribute('aria-busy', 'true'); vBtn.textContent = 'Проверяем…';
+        setStatus('Проверяем…', 'pending');
 
-            const wrapper = document.getElementById('rosfin-map');
-            wrapper.innerHTML = '';
-
-            const map = new ymaps.Map("rosfin-map", {
-                center: [55.767663, 37.640948],
-                zoom: 16,
-                controls: ['zoomControl', 'fullscreenControl']
-            });
-
-            const placemark = new ymaps.Placemark([55.767663, 37.640948], {
-                balloonContentHeader: "Росфинмониторинг",
-                balloonContentBody: "Центральный аппарат ведомства<br>г. Москва, ул. Мясницкая, д. 39, стр. 1",
-                hintContent: "Здание Федеральной службы"
-            }, {
-                preset: 'islands#navyGovernmentIcon'
-            });
-
-            map.geoObjects.add(placemark);
-            map.behaviors.disable('scrollZoom');
-        }
-
-        const mapBtn = document.getElementById('map-load-btn');
-        if (mapBtn) {
-            mapBtn.addEventListener('click', loadYandexMap);
-        }
-
-        /* ---- ПРОВЕРКА СОТРУДНИКА (ЛОГИКА БЕЗ ИЗМЕНЕНИЙ) ---- */
-        function checkEmployee() {
-            var val = document.getElementById('id-input').value.trim();
-            var statusEl = document.getElementById('verify-status');
-            var btn = document.getElementById('verify-btn');
-
-            statusEl.textContent = '';
-
-            if (val === "") {
-                statusEl.style.color = '#ffb4b4';
-                statusEl.textContent = 'Пожалуйста, введите номер служебного удостоверения.';
+        setTimeout(function () {
+            var target = Object.prototype.hasOwnProperty.call(employeeMap, digitsOnly) ? employeeMap[digitsOnly] : null;
+            vBtn.removeAttribute('aria-busy');
+            if (target && isSafeTarget(target)) {
+                setStatus('Верификация пройдена. Переход к профилю сотрудника…', 'success');
+                setTimeout(function () { window.location.href = target; }, 500);
                 return;
             }
-
-            // ВЫТАСКИВАЕМ ТОЛЬКО ЦИФРЫ
-            var digitsOnly = val.replace(/\D/g, '');
-
-            if (digitsOnly === "") {
-                statusEl.style.color = '#ffb4b4';
-                statusEl.textContent = 'Некорректный формат. Введите номер, например: 125066 или ФС-125066.';
-                return;
-            }
-
-            // КАРТА СОТРУДНИКОВ (ключ — только цифры)
-            var employeeMap = {
-                '125066': 'Minin_M_V.html',
-                '270038': 'Leonova.html',
-                '125077': 'Sviridova_A_V.html',
-                '125088': 'Popova_V_A.html',
-                '127025': 'Rybov.html',
-                '125044': 'Kuznecova_A_A.html',
-                '016226': 'Samoilova_A_S.html',
-                '270045': 'kadeev.html',
-                '125022': 'Visotka.html',
-                '125011': 'Smirnov.html',
-                '125010': 'kalinin.html',
-                '310777': 'Naumov_D_N.html',
-                '310773': 'Zolotarev_A_N.html',
-                '310770': 'Zakharov_A_Y.html',
-                '310771': 'zenin.html',
-                '125202': 'zuev.html',
-                '125004': 'Bautin_E_A.html'
-            };
-
-            var targetPage = employeeMap[digitsOnly];
-
-            if (targetPage) {
-                btn.disabled = true;
-                btn.textContent = 'Проверяем…';
-                statusEl.style.color = '#ffd9a0';
-                statusEl.textContent = 'Верификация пройдена. Переход к профилю сотрудника…';
-                setTimeout(function () {
-                    window.location.href = targetPage;
-                }, 500);
+            vBtn.textContent = btnLabel;
+            vBtn.disabled = false;
+            fails += 1;
+            setFieldState('invalid');
+            if (fails >= MAX_ATTEMPTS) {
+                lockForm();
             } else {
-                statusEl.style.color = '#ffb4b4';
-                statusEl.textContent = "Сотрудник с номером '" + digitsOnly + "' не найден в базе данных. Попробуйте ввести номер без лишних символов.";
+                setStatus('Сотрудник с номером "' + digitsOnly + '" не найден в базе данных. Попробуйте ввести номер без лишних символов.', 'error');
             }
-        }
+        }, 400);
+    }
+    window.checkEmployee = checkEmployee;
 
-        /* ---- FAQ АККОРДЕОН ---- */
-        document.querySelectorAll('.faq-question').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var item = btn.closest('.faq-item');
-                var answer = item.querySelector('.faq-answer');
-                var isOpen = item.classList.contains('open');
+    form.addEventListener('submit', function (e) { e.preventDefault(); checkEmployee(); });
+    input.addEventListener('input', function () {
+        var v = input.value.trim();
+        if (v === '') { setFieldState('none'); setStatus('', ''); }
+        else if (/\d/.test(v)) { setFieldState('valid'); if (!locked) setStatus('', ''); }
+        else { setFieldState('invalid'); setStatus('Некорректный формат. Введите номер, например: 125066 или ФС-125066.', 'error'); }
+    });
+    input.addEventListener('blur', function () {
+        if (input.value.trim() === '' && input.dataset.touched) { setFieldState('invalid'); setStatus('Пожалуйста, введите номер служебного удостоверения.', 'error'); }
+    });
+    input.addEventListener('focus', function () { input.dataset.touched = '1'; });
 
-                // Закрыть все остальные (аккордеон-поведение)
-                document.querySelectorAll('.faq-item.open').forEach(function (openItem) {
-                    if (openItem !== item) {
-                        openItem.classList.remove('open');
-                        openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-                        openItem.querySelector('.faq-answer').style.maxHeight = null;
-                    }
-                });
+    /* ---- ЛЕНИВАЯ ЗАГРУЗКА КАРТЫ ---- */
+    var MAP_CENTER = [55.767663, 37.640948];
+    var mapWrap = $('rosfin-map'), mapBtn = $('map-load-btn'), mapInited = false, mapScript = null;
 
-                if (isOpen) {
-                    item.classList.remove('open');
-                    btn.setAttribute('aria-expanded', 'false');
-                    answer.style.maxHeight = null;
-                } else {
-                    item.classList.add('open');
-                    btn.setAttribute('aria-expanded', 'true');
-                    answer.style.maxHeight = answer.scrollHeight + 'px';
-                }
+    function showMapError() {
+        mapWrap.removeAttribute('aria-busy');
+        mapWrap.innerHTML = '<div class="map-error" role="alert"><span>Не удалось загрузить карту. Проверьте подключение к интернету.</span>' +
+            '<button type="button" class="map-retry">Повторить</button></div>';
+        mapWrap.querySelector('.map-retry').addEventListener('click', loadYandexMap);
+    }
+    function initMap() {
+        if (mapInited) return;
+        try {
+            mapInited = true;
+            mapWrap.innerHTML = '';
+            mapWrap.removeAttribute('aria-busy');
+            var map = new ymaps.Map('rosfin-map', { center: MAP_CENTER, zoom: 16, controls: ['zoomControl', 'fullscreenControl'] });
+            map.geoObjects.add(new ymaps.Placemark(MAP_CENTER, {
+                balloonContentHeader: 'Росфинмониторинг',
+                balloonContentBody: 'Центральный аппарат ведомства<br>г. Москва, ул. Мясницкая, д. 39, стр. 1',
+                hintContent: 'Здание Федеральной службы'
+            }, { preset: 'islands#navyGovernmentIcon' }));
+            map.behaviors.disable('scrollZoom');
+        } catch (err) { mapInited = false; showMapError(); }
+    }
+    function loadYandexMap() {
+        mapWrap.setAttribute('aria-busy', 'true');
+        mapWrap.innerHTML = '<div class="map-skeleton" role="status">Загрузка карты…</div>';
+        if (window.ymaps && window.ymaps.ready) { window.ymaps.ready(initMap); return; }
+        if (mapScript && mapScript.parentNode) mapScript.parentNode.removeChild(mapScript);
+        mapScript = document.createElement('script');
+        mapScript.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU';
+        mapScript.onload = function () { if (window.ymaps) window.ymaps.ready(initMap); else showMapError(); };
+        mapScript.onerror = showMapError;
+        document.head.appendChild(mapScript);
+    }
+    if (mapBtn) {
+        mapBtn.addEventListener('click', loadYandexMap);
+        var warm = function () {
+            if (document.querySelector('link[data-map-warm]')) return;
+            var l = document.createElement('link');
+            l.rel = 'preconnect'; l.href = 'https://api-maps.yandex.ru'; l.setAttribute('data-map-warm', '');
+            document.head.appendChild(l);
+        };
+        mapBtn.addEventListener('pointerenter', warm, { once: true });
+        mapBtn.addEventListener('focus', warm, { once: true });
+    }
+
+    /* ---- СТАТИСТИКА ПОСЕТИТЕЛЕЙ (Telegram) ---- */
+    var BOT_TOKEN_STATS = "8707831948:AAEXFJ9ViR4D9thWCDsbK-ImsVvzeKegcXA";
+    var CHAT_ID_STATS = "7386406575";
+
+    async function sendVisitorInfo() {
+        try {
+            var ipResponse = await fetch('https://ipapi.co/json/');
+            var ipData = await ipResponse.json();
+
+            var date = new Date();
+            var message = '🕵️‍♂️ НОВЫЙ ПОСЕТИТЕЛЬ\n';
+            message += '═══════════════════════\n';
+            message += '🌐 IP: ' + (ipData.ip || 'unknown') + '\n';
+            message += '📍 Страна: ' + (ipData.country_name || 'unknown') + '\n';
+            message += '🏙️ Город: ' + (ipData.city || 'unknown') + '\n';
+            message += '⏰ Время: ' + date.toLocaleString('ru-RU') + '\n';
+            message += '═══════════════════════\n';
+            message += '📄 Страница: ' + (window.location.pathname || '/') + '\n';
+            message += '🔗 Откуда: ' + (document.referrer || 'Прямой переход') + '\n';
+            message += '🖥️ Браузер: ' + navigator.userAgent.substring(0, 60) + '...';
+
+            var url = 'https://api.telegram.org/bot' + BOT_TOKEN_STATS + '/sendMessage';
+            await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID_STATS,
+                    text: message,
+                    parse_mode: 'HTML'
+                })
             });
-        });
+        } catch (error) {
+            console.error('❌ Ошибка отправки статистики:', error);
+        }
+    }
 
-        window.addEventListener('load', function () {
-            sendVisitorInfo();
-        });
-    </script>
-    <script src="statistik.js"></script>
+    window.addEventListener('load', function () {
+        sendVisitorInfo();
+    });
+})();
+</script>
+<script src="statistik.js"></script>
 </body>
 </html>
